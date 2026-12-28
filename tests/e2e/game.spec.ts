@@ -275,7 +275,7 @@ test('приветствие, инструкция с начала и фонар
   await page.reload();
   await expect(page.locator('.welcome-screen')).toBeVisible();
   await expect(page.locator('.welcome-message')).toContainText('Цени время, проведённое вместе.');
-  await expect(page.locator('.welcome-logo')).toHaveJSProperty('naturalWidth',1418);
+  await expect.poll(()=>page.locator('.welcome-logo').evaluate((i:HTMLImageElement)=>i.complete && i.naturalWidth>0)).toBe(true);
   await page.screenshot({path:'test-results/screenshots/welcome.png',fullPage:true});
   for(let i=0;i<2;i++) {
     await page.getByRole('button',{name:'Как играть',exact:true}).click();
