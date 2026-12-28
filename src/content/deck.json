@@ -1,5 +1,5 @@
 {
-  "deckVersion": "base-60-v1",
+  "deckVersion": "base-72-v2",
   "questions": [
     {
       "id": "q001",
@@ -7,7 +7,8 @@
       "text": "Какое воспоминание из детства первым приходит тебе в голову?",
       "themeId": "childhood",
       "depth": 1,
-      "sourceRow": 2
+      "sourceRow": 2,
+      "category": "основной"
     },
     {
       "id": "q002",
@@ -15,7 +16,8 @@
       "text": "Где ты больше всего любил(а) проводить время в детстве?",
       "themeId": "childhood",
       "depth": 1,
-      "sourceRow": 3
+      "sourceRow": 3,
+      "category": "основной"
     },
     {
       "id": "q003",
@@ -23,7 +25,8 @@
       "text": "Какая игра или занятие особенно увлекали тебя в детстве?",
       "themeId": "childhood",
       "depth": 1,
-      "sourceRow": 4
+      "sourceRow": 4,
+      "category": "основной"
     },
     {
       "id": "q004",
@@ -31,7 +34,8 @@
       "text": "Какие запахи, вкусы или звуки напоминают тебе о детстве?",
       "themeId": "childhood",
       "depth": 1,
-      "sourceRow": 5
+      "sourceRow": 5,
+      "category": "основной"
     },
     {
       "id": "q005",
@@ -39,7 +43,8 @@
       "text": "Какой случай из детства до сих пор вызывает у тебя улыбку?",
       "themeId": "childhood",
       "depth": 1,
-      "sourceRow": 6
+      "sourceRow": 6,
+      "category": "основной"
     },
     {
       "id": "q006",
@@ -47,7 +52,8 @@
       "text": "Кем ты мечтал(а) стать в детстве? Почему?",
       "themeId": "childhood",
       "depth": 1,
-      "sourceRow": 7
+      "sourceRow": 7,
+      "category": "основной"
     },
     {
       "id": "q007",
@@ -55,7 +61,8 @@
       "text": "Какой подарок из детства запомнился тебе больше всего?",
       "themeId": "childhood",
       "depth": 2,
-      "sourceRow": 8
+      "sourceRow": 8,
+      "category": "основной"
     },
     {
       "id": "q008",
@@ -63,7 +70,8 @@
       "text": "С кем тебе особенно нравилось проводить время в детстве?",
       "themeId": "childhood",
       "depth": 2,
-      "sourceRow": 9
+      "sourceRow": 9,
+      "category": "основной"
     },
     {
       "id": "q009",
@@ -71,7 +79,8 @@
       "text": "Какая семейная традиция или событие из детства тебе запомнились?",
       "themeId": "childhood",
       "depth": 2,
-      "sourceRow": 10
+      "sourceRow": 10,
+      "category": "основной"
     },
     {
       "id": "q010",
@@ -79,7 +88,8 @@
       "text": "Какой день из детства тебе хотелось бы прожить ещё раз?",
       "themeId": "childhood",
       "depth": 3,
-      "sourceRow": 11
+      "sourceRow": 11,
+      "category": "основной"
     },
     {
       "id": "q011",
@@ -87,7 +97,8 @@
       "text": "Что обычно поднимает тебе настроение?",
       "themeId": "self",
       "depth": 1,
-      "sourceRow": 12
+      "sourceRow": 12,
+      "category": "основной"
     },
     {
       "id": "q012",
@@ -95,7 +106,8 @@
       "text": "Есть ли у тебя необычная привычка, о которой интересно рассказать?",
       "themeId": "self",
       "depth": 1,
-      "sourceRow": 13
+      "sourceRow": 13,
+      "category": "основной"
     },
     {
       "id": "q013",
@@ -103,7 +115,8 @@
       "text": "Какое занятие приносит тебе удовольствие и легко даётся?",
       "themeId": "self",
       "depth": 1,
-      "sourceRow": 14
+      "sourceRow": 14,
+      "category": "основной"
     },
     {
       "id": "q014",
@@ -111,7 +124,8 @@
       "text": "Что тебе особенно нравится в себе?",
       "themeId": "self",
       "depth": 2,
-      "sourceRow": 15
+      "sourceRow": 15,
+      "category": "основной"
     },
     {
       "id": "q015",
@@ -119,7 +133,8 @@
       "text": "Каким своим умением или результатом ты особенно доволен(на)?",
       "themeId": "self",
       "depth": 2,
-      "sourceRow": 16
+      "sourceRow": 16,
+      "category": "основной"
     },
     {
       "id": "q016",
@@ -127,7 +142,8 @@
       "text": "Что интересного ты заметил(а) в себе за последнее время?",
       "themeId": "self",
       "depth": 2,
-      "sourceRow": 17
+      "sourceRow": 17,
+      "category": "основной"
     },
     {
       "id": "q017",
@@ -135,7 +151,8 @@
       "text": "Какой свой поступок ты с удовольствием вспоминаешь?",
       "themeId": "self",
       "depth": 2,
-      "sourceRow": 18
+      "sourceRow": 18,
+      "category": "основной"
     },
     {
       "id": "q018",
@@ -143,7 +160,8 @@
       "text": "Какое занятие настолько тебя увлекает, что ты забываешь о времени?",
       "themeId": "self",
       "depth": 2,
-      "sourceRow": 19
+      "sourceRow": 19,
+      "category": "основной"
     },
     {
       "id": "q019",
@@ -151,7 +169,8 @@
       "text": "В каких ситуациях тебе легко быть собой?",
       "themeId": "self",
       "depth": 3,
-      "sourceRow": 20
+      "sourceRow": 20,
+      "category": "основной"
     },
     {
       "id": "q020",
@@ -159,7 +178,8 @@
       "text": "Какое качество ты хотел(а) бы развить в себе?",
       "themeId": "self",
       "depth": 3,
-      "sourceRow": 21
+      "sourceRow": 21,
+      "category": "основной"
     },
     {
       "id": "q021",
@@ -167,7 +187,8 @@
       "text": "Что для тебя самое важное в дружбе?",
       "themeId": "relationships",
       "depth": 1,
-      "sourceRow": 22
+      "sourceRow": 22,
+      "category": "основной"
     },
     {
       "id": "q022",
@@ -175,7 +196,8 @@
       "text": "Какой семейный момент ты хотел(а) бы пережить ещё раз?",
       "themeId": "relationships",
       "depth": 1,
-      "sourceRow": 23
+      "sourceRow": 23,
+      "category": "основной"
     },
     {
       "id": "q023",
@@ -183,7 +205,8 @@
       "text": "Какие проявления заботы и внимания особенно важны для тебя?",
       "themeId": "relationships",
       "depth": 2,
-      "sourceRow": 24
+      "sourceRow": 24,
+      "category": "основной"
     },
     {
       "id": "q024",
@@ -191,7 +214,8 @@
       "text": "Какой случай, когда о тебе позаботились, тебе особенно запомнился?",
       "themeId": "relationships",
       "depth": 2,
-      "sourceRow": 25
+      "sourceRow": 25,
+      "category": "основной"
     },
     {
       "id": "q025",
@@ -199,7 +223,8 @@
       "text": "Как ты обычно показываешь близким, что они тебе дороги?",
       "themeId": "relationships",
       "depth": 2,
-      "sourceRow": 26
+      "sourceRow": 26,
+      "category": "основной"
     },
     {
       "id": "q026",
@@ -207,7 +232,8 @@
       "text": "Чему ты научился(ась) у кого-то из близких?",
       "themeId": "relationships",
       "depth": 2,
-      "sourceRow": 27
+      "sourceRow": 27,
+      "category": "основной"
     },
     {
       "id": "q027",
@@ -215,7 +241,8 @@
       "text": "Какими качествами людей ты восхищаешься?",
       "themeId": "relationships",
       "depth": 2,
-      "sourceRow": 28
+      "sourceRow": 28,
+      "category": "основной"
     },
     {
       "id": "q028",
@@ -223,7 +250,8 @@
       "text": "Что помогает тебе поддерживать близкие отношения с людьми?",
       "themeId": "relationships",
       "depth": 3,
-      "sourceRow": 29
+      "sourceRow": 29,
+      "category": "основной"
     },
     {
       "id": "q029",
@@ -231,7 +259,8 @@
       "text": "Какой вопрос ты хотел(а) бы чаще слышать от своих близких?",
       "themeId": "relationships",
       "depth": 3,
-      "sourceRow": 30
+      "sourceRow": 30,
+      "category": "основной"
     },
     {
       "id": "q030",
@@ -239,7 +268,8 @@
       "text": "Чем тебе хотелось бы поделиться с близкими?",
       "themeId": "relationships",
       "depth": 3,
-      "sourceRow": 31
+      "sourceRow": 31,
+      "category": "основной"
     },
     {
       "id": "q031",
@@ -247,7 +277,8 @@
       "text": "В каком городе или стране тебе хотелось бы пожить?",
       "themeId": "dreams",
       "depth": 1,
-      "sourceRow": 32
+      "sourceRow": 32,
+      "category": "основной"
     },
     {
       "id": "q032",
@@ -255,7 +286,8 @@
       "text": "Какое приключение ты хотел(а) бы однажды пережить?",
       "themeId": "dreams",
       "depth": 1,
-      "sourceRow": 33
+      "sourceRow": 33,
+      "category": "основной"
     },
     {
       "id": "q033",
@@ -263,7 +295,8 @@
       "text": "Чему ты хотел(а) бы научиться просто ради удовольствия?",
       "themeId": "dreams",
       "depth": 1,
-      "sourceRow": 34
+      "sourceRow": 34,
+      "category": "основной"
     },
     {
       "id": "q034",
@@ -271,7 +304,8 @@
       "text": "Если бы ты мог(ла) на один день попробовать любую профессию, что бы ты выбрал(а)?",
       "themeId": "dreams",
       "depth": 1,
-      "sourceRow": 35
+      "sourceRow": 35,
+      "category": "основной"
     },
     {
       "id": "q035",
@@ -279,7 +313,8 @@
       "text": "Что нового ты хотел(а) бы попробовать в ближайший год?",
       "themeId": "dreams",
       "depth": 1,
-      "sourceRow": 36
+      "sourceRow": 36,
+      "category": "основной"
     },
     {
       "id": "q036",
@@ -287,7 +322,8 @@
       "text": "Если бы у тебя был целый месяц без обязательств, как бы ты его провёл(а)?",
       "themeId": "dreams",
       "depth": 2,
-      "sourceRow": 37
+      "sourceRow": 37,
+      "category": "основной"
     },
     {
       "id": "q037",
@@ -295,7 +331,8 @@
       "text": "Как выглядит твой идеальный день?",
       "themeId": "dreams",
       "depth": 2,
-      "sourceRow": 38
+      "sourceRow": 38,
+      "category": "основной"
     },
     {
       "id": "q038",
@@ -303,7 +340,8 @@
       "text": "О какой своей мечте тебе сейчас хочется рассказать?",
       "themeId": "dreams",
       "depth": 2,
-      "sourceRow": 39
+      "sourceRow": 39,
+      "category": "основной"
     },
     {
       "id": "q039",
@@ -311,7 +349,8 @@
       "text": "Какую свою давнюю задумку тебе хотелось бы осуществить?",
       "themeId": "dreams",
       "depth": 2,
-      "sourceRow": 40
+      "sourceRow": 40,
+      "category": "основной"
     },
     {
       "id": "q040",
@@ -319,7 +358,8 @@
       "text": "Что интересного или приятного ты хотел(а) бы однажды сделать всей семьёй?",
       "themeId": "dreams",
       "depth": 3,
-      "sourceRow": 41
+      "sourceRow": 41,
+      "category": "основной"
     },
     {
       "id": "q041",
@@ -327,7 +367,8 @@
       "text": "Какие моменты обычного дня делают твою жизнь радостной?",
       "themeId": "meanings",
       "depth": 1,
-      "sourceRow": 42
+      "sourceRow": 42,
+      "category": "основной"
     },
     {
       "id": "q042",
@@ -335,7 +376,8 @@
       "text": "Что тебе хотелось бы сказать себе несколько лет назад?",
       "themeId": "meanings",
       "depth": 2,
-      "sourceRow": 43
+      "sourceRow": 43,
+      "category": "основной"
     },
     {
       "id": "q043",
@@ -343,7 +385,8 @@
       "text": "Какой свой поступок или результат вызывает у тебя гордость?",
       "themeId": "meanings",
       "depth": 2,
-      "sourceRow": 44
+      "sourceRow": 44,
+      "category": "основной"
     },
     {
       "id": "q044",
@@ -351,7 +394,8 @@
       "text": "Что помогает тебе справляться с трудностями?",
       "themeId": "meanings",
       "depth": 2,
-      "sourceRow": 45
+      "sourceRow": 45,
+      "category": "основной"
     },
     {
       "id": "q045",
@@ -359,7 +403,8 @@
       "text": "Что ты особенно ценишь в своей жизни сейчас?",
       "themeId": "meanings",
       "depth": 2,
-      "sourceRow": 46
+      "sourceRow": 46,
+      "category": "основной"
     },
     {
       "id": "q046",
@@ -367,7 +412,8 @@
       "text": "Что для тебя значит быть счастливым(ой)?",
       "themeId": "meanings",
       "depth": 3,
-      "sourceRow": 47
+      "sourceRow": 47,
+      "category": "основной"
     },
     {
       "id": "q047",
@@ -375,7 +421,8 @@
       "text": "Какое событие в твоей жизни многое для тебя изменило?",
       "themeId": "meanings",
       "depth": 3,
-      "sourceRow": 48
+      "sourceRow": 48,
+      "category": "основной"
     },
     {
       "id": "q048",
@@ -383,7 +430,8 @@
       "text": "Когда ты чувствуешь, что занимаешься именно тем, чем тебе хочется?",
       "themeId": "meanings",
       "depth": 3,
-      "sourceRow": 49
+      "sourceRow": 49,
+      "category": "основной"
     },
     {
       "id": "q049",
@@ -391,7 +439,8 @@
       "text": "Какой мыслью о жизни тебе хотелось бы поделиться с другими?",
       "themeId": "meanings",
       "depth": 3,
-      "sourceRow": 50
+      "sourceRow": 50,
+      "category": "основной"
     },
     {
       "id": "q050",
@@ -399,7 +448,8 @@
       "text": "Какие свои качества тебе особенно важно сохранять в жизни?",
       "themeId": "meanings",
       "depth": 3,
-      "sourceRow": 51
+      "sourceRow": 51,
+      "category": "основной"
     },
     {
       "id": "q051",
@@ -407,7 +457,8 @@
       "text": "Если бы о твоей жизни сняли фильм, как бы он назывался?",
       "themeId": "unexpected",
       "depth": 1,
-      "sourceRow": 52
+      "sourceRow": 52,
+      "category": "основной"
     },
     {
       "id": "q052",
@@ -415,7 +466,8 @@
       "text": "Какую суперспособность ты хотел(а) бы получить и для чего её использовал(а) бы?",
       "themeId": "unexpected",
       "depth": 1,
-      "sourceRow": 53
+      "sourceRow": 53,
+      "category": "основной"
     },
     {
       "id": "q053",
@@ -423,7 +475,8 @@
       "text": "Что бы ты сделал(а), если бы на один день стал(а) невидимым(ой)?",
       "themeId": "unexpected",
       "depth": 1,
-      "sourceRow": 54
+      "sourceRow": 54,
+      "category": "основной"
     },
     {
       "id": "q054",
@@ -431,7 +484,8 @@
       "text": "Если бы ты оказался(ась) на необитаемом острове, какую одну вещь взял(а) бы с собой?",
       "themeId": "unexpected",
       "depth": 1,
-      "sourceRow": 55
+      "sourceRow": 55,
+      "category": "основной"
     },
     {
       "id": "q055",
@@ -439,7 +493,8 @@
       "text": "С каким человеком из прошлого тебе хотелось бы встретиться и о чём поговорить?",
       "themeId": "unexpected",
       "depth": 2,
-      "sourceRow": 56
+      "sourceRow": 56,
+      "category": "основной"
     },
     {
       "id": "q056",
@@ -447,7 +502,8 @@
       "text": "Какой необычный день из своей жизни ты вспоминаешь?",
       "themeId": "unexpected",
       "depth": 2,
-      "sourceRow": 57
+      "sourceRow": 57,
+      "category": "основной"
     },
     {
       "id": "q057",
@@ -455,7 +511,8 @@
       "text": "Представь, что наша семья отправилась в путешествие без маршрута. Какое приключение тебе хотелось бы пережить?",
       "themeId": "unexpected",
       "depth": 2,
-      "sourceRow": 58
+      "sourceRow": 58,
+      "category": "основной"
     },
     {
       "id": "q058",
@@ -463,7 +520,8 @@
       "text": "Если бы ты мог(ла) на один день попробовать себя в роли другого члена семьи, чем бы тебе хотелось заняться?",
       "themeId": "unexpected",
       "depth": 2,
-      "sourceRow": 59
+      "sourceRow": 59,
+      "category": "основной"
     },
     {
       "id": "q059",
@@ -471,7 +529,8 @@
       "text": "Какой вопрос ты сам(а) хотел(а) бы задать всем участникам нашей игры?",
       "themeId": "unexpected",
       "depth": 3,
-      "sourceRow": 60
+      "sourceRow": 60,
+      "category": "основной"
     },
     {
       "id": "q060",
@@ -479,7 +538,116 @@
       "text": "Какой историей о себе тебе хотелось бы поделиться сегодня?",
       "themeId": "unexpected",
       "depth": 3,
-      "sourceRow": 61
+      "sourceRow": 61,
+      "category": "основной"
+    },
+    {
+      "id": "q061",
+      "displayNumber": 61,
+      "text": "Как в твоей семье встречали Новый год, когда ты был(а) ребёнком? Какая деталь этого праздника вспоминается ярче всего?",
+      "themeId": "childhood",
+      "depth": null,
+      "sourceRow": 62,
+      "category": "новый год"
+    },
+    {
+      "id": "q062",
+      "displayNumber": 62,
+      "text": "Была ли у тебя в детстве новогодняя традиция или ритуал, который ты до сих пор вспоминаешь с теплом?",
+      "themeId": "childhood",
+      "depth": null,
+      "sourceRow": 63,
+      "category": "новый год"
+    },
+    {
+      "id": "q063",
+      "displayNumber": 63,
+      "text": "Что из уходящего года тебе хочется взять с собой в новый?",
+      "themeId": "self",
+      "depth": null,
+      "sourceRow": 64,
+      "category": "новый год"
+    },
+    {
+      "id": "q064",
+      "displayNumber": 64,
+      "text": "Как ты обычно завершаешь год: подводишь итоги, загадываешь желание или ничего особенного не делаешь?",
+      "themeId": "self",
+      "depth": null,
+      "sourceRow": 65,
+      "category": "новый год"
+    },
+    {
+      "id": "q065",
+      "displayNumber": 65,
+      "text": "Как ты предпочитаешь дарить подарки близким: выбирать сам(а), спрашивать пожелания или делать что-то своими руками?",
+      "themeId": "relationships",
+      "depth": null,
+      "sourceRow": 66,
+      "category": "новый год"
+    },
+    {
+      "id": "q066",
+      "displayNumber": 66,
+      "text": "Какое новогоднее поздравление от близкого человека тронуло тебя больше всего?",
+      "themeId": "relationships",
+      "depth": null,
+      "sourceRow": 67,
+      "category": "новый год"
+    },
+    {
+      "id": "q067",
+      "displayNumber": 67,
+      "text": "Какое желание ты загадаешь в новогоднюю ночь, если можно загадать только одно?",
+      "themeId": "dreams",
+      "depth": null,
+      "sourceRow": 68,
+      "category": "новый год"
+    },
+    {
+      "id": "q068",
+      "displayNumber": 68,
+      "text": "Если бы наступающий год стал «годом одного дела», чему бы ты его посвятил(а)?",
+      "themeId": "dreams",
+      "depth": null,
+      "sourceRow": 69,
+      "category": "новый год"
+    },
+    {
+      "id": "q069",
+      "displayNumber": 69,
+      "text": "Оглядываясь на уходящий год, за что ты себе благодарен(на)?",
+      "themeId": "meanings",
+      "depth": null,
+      "sourceRow": 70,
+      "category": "новый год"
+    },
+    {
+      "id": "q070",
+      "displayNumber": 70,
+      "text": "Что для тебя значит «начать год с чистого листа» — и хочется ли тебе этого?",
+      "themeId": "meanings",
+      "depth": null,
+      "sourceRow": 71,
+      "category": "новый год"
+    },
+    {
+      "id": "q071",
+      "displayNumber": 71,
+      "text": "Если бы Новый год отменили и тебе поручили придумать праздник вместо него, каким бы он был?",
+      "themeId": "unexpected",
+      "depth": null,
+      "sourceRow": 72,
+      "category": "новый год"
+    },
+    {
+      "id": "q072",
+      "displayNumber": 72,
+      "text": "Если бы ты на один день стал(а) Дедом Морозом, кому и что ты подарил(а) бы в первую очередь?",
+      "themeId": "unexpected",
+      "depth": null,
+      "sourceRow": 73,
+      "category": "новый год"
     }
   ]
 }

@@ -4,12 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { resolve, extname } from 'node:path';
 
-test('новый worker сохраняет выпуск активной игры после закрытия всех вкладок',async({browser})=>{
+test('следующий вход автоматически обновляет прежнюю колоду из 60 вопросов, сохраняя игру',async({browser})=>{
   test.setTimeout(120000);
   const paths:Record<string,string>={};
   for(const id of ['release-a','release-b']) {
     const env={...process.env,APP_BUILD_ID:id,OUT_DIR:'test-results/'+id};
-    execFileSync(process.execPath,['node_modules/vite/bin/vite.js','build'],{env,stdio:'pipe'});
+    execFileSync(process.execPath,id==='release-a'?['tests/build-legacy.mjs']:['node_modules/vite/bin/vite.js','build'],{env,stdio:'pipe'});
     execFileSync(process.execPath,['scripts/build-offline.mjs'],{env,stdio:'pipe'});
     paths[id]=resolve('test-results',id);
   }
@@ -38,6 +38,8 @@ test('новый worker сохраняет выпуск активной игр�
     await page.getByRole('button',{name:'Продолжить',exact:true}).click();
     await page.getByRole('button',{name:'Случайный вопрос',exact:true}).click();
     const question=await page.locator('.question-text').textContent();
+    const before=await page.evaluate(()=>new Promise<any>(resolve=>{const r=indexedDB.open('nashi-istorii:nashi-istorii');r.onsuccess=()=>{const db=r.result,tx=db.transaction('session');const get=tx.objectStore('session').get('active');tx.oncomplete=()=>{db.close();resolve(get.result)};};}));
+    expect(before.deckVersion).toBe('base-60-v1');
     expect(await page.locator('meta[name="app-release"]').getAttribute('content')).toBe('release-a');
     active='release-b';
     incomplete=true;
@@ -57,25 +59,25 @@ test('новый worker сохраняет выпуск активной игр�
     await expect(page.locator('.question-text')).toHaveText(question!);
     await expect(page.locator('meta[name="app-release"]')).toHaveAttribute('content','release-a');
     incomplete=false;
-    await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r!.update();});
-    await expect.poll(()=>page.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting)).toBe(true);
     await page.close();
-    // Let the browser activate B with no remaining A clients; then return with no network.
-    await context.setOffline(true);
-    const cold=await context.newPage();await cold.goto('http://127.0.0.1:48972'+base);await cold.getByRole('button',{name:'Играть',exact:true}).click();
-    await expect(cold.getByRole('heading',{name:'Продолжим разговор?'})).toBeVisible();
-    await expect(cold.locator('meta[name="app-release"]')).toHaveAttribute('content','release-a');
-    await expect(cold.getByText('Обновление готово.',{exact:false})).toBeVisible();
+    // A real legacy client registers the new worker on this next entry.
+    const updated=await context.newPage();await updated.goto('http://127.0.0.1:48972'+base);
+    await expect(updated.locator('meta[name="app-release"]')).toHaveAttribute('content','release-b',{timeout:15000});
+    await updated.getByRole('button',{name:'Играть',exact:true}).click();
+    await expect(updated.getByRole('heading',{name:'Продолжим разговор?'})).toBeVisible();
+    await updated.getByRole('button',{name:'Продолжить',exact:true}).click();
+    await expect(updated.locator('.question-text')).toHaveText(question!);
+    const migrated=await updated.evaluate(()=>new Promise<any>(resolve=>{const r=indexedDB.open('nashi-istorii:nashi-istorii');r.onsuccess=()=>{const db=r.result,tx=db.transaction('session');const get=tx.objectStore('session').get('active');tx.oncomplete=()=>{db.close();resolve(get.result)};};}));
+    expect(migrated.buildId).toBe('release-b');expect(migrated.deckVersion).toBe('base-72-v2');
+    expect(migrated.shownIds).toEqual(before.shownIds);expect(migrated.currentQuestionId).toBe(before.currentQuestionId);
+    await expect(updated.locator('.page[data-offline-ready="true"]')).toBeVisible();
+    await updated.close();await context.setOffline(true);
+    const cold=await context.newPage();await cold.goto('http://127.0.0.1:48972'+base);
+    await expect(cold.locator('meta[name="app-release"]')).toHaveAttribute('content','release-b');
+    await cold.getByRole('button',{name:'Играть',exact:true}).click();
     await cold.getByRole('button',{name:'Продолжить',exact:true}).click();
     await expect(cold.locator('.question-text')).toHaveText(question!);
-    await cold.getByRole('button',{name:'Завершить игру',exact:true}).click();
-    await cold.getByRole('button',{name:'Завершить',exact:true}).click();
-    await expect(cold.getByRole('button',{name:'Обновить приложение'})).toBeVisible();
-    await cold.getByRole('button',{name:'Обновить приложение'}).click();
-    await expect(cold.locator('.welcome-screen')).toBeVisible();
-    await cold.getByRole('button',{name:'Играть',exact:true}).click();
-    await expect(cold.getByRole('heading',{name:'О чём поговорим?'})).toBeVisible();
-    await expect(cold.locator('meta[name="app-release"]')).toHaveAttribute('content','release-b');
-    await expect(cold.locator('.page[data-offline-ready="true"]')).toBeVisible();
+    await cold.getByRole('button',{name:'Выбрать игрушку',exact:true}).click();
+    await expect(cold.locator('.ornament-choice')).toHaveCount(11);
   }finally{await context.close();await new Promise<void>(resolve=>server.close(()=>resolve()));}
 });

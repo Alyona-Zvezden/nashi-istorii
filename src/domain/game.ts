@@ -16,7 +16,7 @@ export const DEPTHS = [
 export type ThemeId = typeof THEMES[number]['id'];
 export type Depth = 1 | 2 | 3;
 export type Phase = 'theme' | 'depth' | 'question' | 'exhausted';
-export interface Question { id: string; displayNumber: number; text: string; themeId: string; depth: number; sourceRow: number }
+export interface Question { id: string; displayNumber: number; text: string; themeId: string; depth: number | null; sourceRow: number; category: string }
 export const QUESTIONS: Question[] = deck.questions;
 export interface Session {
   schemaVersion: 1; deckVersion: string; buildId: string; sessionId: string; revision: number;
@@ -90,10 +90,23 @@ export function validateSession(input: unknown): asserts input is Session {
   if (s.phase === 'theme' && (s.depth !== null || s.currentQuestionId !== null)) throw new Error('Повреждён выбор темы');
   if (s.phase !== 'theme' && !s.themeId) throw new Error('Неизвестная тема');
   if (s.phase === 'depth' && s.currentQuestionId !== null) throw new Error('Повреждён выбор глубины');
-  if (s.phase === 'question' && !s.depth) throw new Error('Неизвестная глубина');
   if (s.phase === 'question') {
     const q = QUESTIONS.find(q => q.id === s.currentQuestionId);
     if (!q || !s.shownIds.includes(q.id) || q.themeId !== s.themeId || q.depth !== s.depth) throw new Error('Неизвестный вопрос');
   }
   if (s.phase === 'exhausted' && (s.currentQuestionId !== null || available(s).length)) throw new Error('Повреждена история вопросов');
+}
+
+/** Upgrade only known additive decks; preserve question IDs and shown history. */
+export function migrateSession(input: unknown, buildId: string): Session {
+  const s=input as Session;
+  if(!s || !['base-60-v1',DECK_VERSION].includes(s.deckVersion))throw new Error('Неизвестная версия сохранённой колоды');
+  const changed=s.buildId!==buildId || s.deckVersion!==DECK_VERSION;
+  const next={...s,shownIds:Array.isArray(s.shownIds)?[...s.shownIds]:s.shownIds,deckVersion:DECK_VERSION,buildId,
+    revision:changed?s.revision+1:s.revision,updatedAt:changed?new Date().toISOString():s.updatedAt};
+  if(next.phase==='exhausted' && Array.isArray(next.shownIds) && available(next).length){
+    next.phase='depth';next.depth=null;next.currentQuestionId=null;
+  }
+  validateSession(next);
+  return next;
 }

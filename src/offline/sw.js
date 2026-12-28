@@ -11,6 +11,10 @@ self.addEventListener('install', event => {
     const cache = await caches.open(ownCache);
     await cache.addAll(files);
     if (!(await Promise.all(files.map(url => cache.match(url)))).every(Boolean)) throw new Error('Неполный кеш');
+    if(self.registration.active){
+      await cache.put(base+'__upgrade_ready__',new Response('1'));
+      await self.skipWaiting();
+    }
   })());
 });
 self.addEventListener('activate', event => {
@@ -27,6 +31,14 @@ self.addEventListener('activate', event => {
       }
     } catch { /* Never discard a release whose active pin cannot be read. */ }
     await self.clients.claim();
+    // Bridge old installed clients that do not know the new automatic-update protocol.
+    // Cache is complete before activation; the new client migrates the persisted save.
+    if(await (await caches.open(ownCache)).match(base+'__upgrade_ready__')){
+      const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+      await (await caches.open(ownCache)).delete(base+'__upgrade_ready__');
+      // Do not await navigation here: its fetch waits for activation to finish.
+      for(const client of windows.filter(c=>new URL(c.url).pathname.startsWith(base)))void client.navigate(client.url).catch(()=>{});
+    }
   })());
 });
 self.addEventListener('message', event => {
@@ -61,7 +73,7 @@ self.addEventListener('fetch', event => {
         if (pin && (pin.formatVersion !== 1 || typeof pin.buildId !== 'string')) {
           return recovery(); // The client offers an explicit reset; never erase here.
         }
-        const target = pin?.buildId || buildId;
+        const target = buildId; // Every entry uses the newest completely installed release.
         const cache = await caches.open(prefix + target);
         const html = await cache.match(base + 'index.html');
         if (html) return html;

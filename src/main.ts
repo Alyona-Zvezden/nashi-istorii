@@ -1,6 +1,6 @@
 import './ui/style.css';
 import { ORNAMENTS } from './ui/ornaments';
-import { THEMES, QUESTIONS, available, themeAvailable, createSession, transition, validateSession, randomIndex, type Session, type Action, type ThemeId } from './domain/game';
+import { THEMES, QUESTIONS, available, themeAvailable, createSession, transition, validateSession, migrateSession, randomIndex, type Session, type Action, type ThemeId } from './domain/game';
 import { readRaw, commitRaw, fingerprint } from './storage/database';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -175,22 +175,29 @@ async function handle(action: string) {
     await act({type:'layout'});
   }
 }
-async function load() {
+async function load(attempt=0) {
   busy=true; error=''; pending=null;
   try {
-    const raw = await readRaw();
-    key = fingerprint(raw);
-    invalid = false; resume = false; ended=false; session=undefined;
-    if (raw.snapshot !== undefined || raw.release !== undefined) {
+    const raw=await readRaw();key=fingerprint(raw);
+    invalid=false;resume=false;ended=false;session=undefined;
+    if(raw.snapshot!==undefined || raw.release!==undefined){
+      let candidate:Session;
       try {
-        validateSession(raw.snapshot);
-        const meta = raw.release as {formatVersion:number;sessionId:string;buildId:string};
-        if (raw.snapshot.buildId !== __BUILD_ID__ || meta?.formatVersion !== 1 || meta?.sessionId !== raw.snapshot.sessionId || meta?.buildId !== raw.snapshot.buildId) throw new Error('Несовместимое сохранение');
-        session=raw.snapshot; resume=true;
-      } catch { invalid=true; }
+        const saved=raw.snapshot as Session;
+        const meta=raw.release as {formatVersion:number;sessionId:string;buildId:string};
+        if(!saved || meta?.formatVersion!==1 || meta.sessionId!==saved.sessionId || meta.buildId!==saved.buildId)throw new Error('Несовместимое сохранение');
+        candidate=migrateSession(saved,__BUILD_ID__);
+        validateSession(candidate);
+      } catch {invalid=true;return;}
+      if(JSON.stringify(candidate)!==JSON.stringify(raw.snapshot)){
+        key=await commitRaw(key,candidate,release(candidate));
+      }
+      session=candidate;resume=true;
     }
-  } catch (e) { error=e instanceof Error ? e.message : 'Не удалось открыть сохранение'; }
-  finally { busy=false;render(); }
+  } catch(e) {
+    if(attempt===0 && e instanceof Error && e.message.includes('другой вкладке')){await load(1);return;}
+    error=e instanceof Error?e.message:'Не удалось открыть сохранение';
+  } finally {busy=false;render();}
 }
 async function checkOffline() {
   const worker = navigator.serviceWorker?.controller;
@@ -219,6 +226,7 @@ async function prepareOffline() {
       const worker=registration!.installing;
       worker?.addEventListener('statechange', () => { if (worker.state==='installed') setTimeout(() => void checkOffline(),100); });
     });
+    if(registration.active)void registration.update().catch(()=>{});
     // ready never rejects when an initial installation fails. Observe the actual worker instead.
     if (registration.active?.state !== 'activated') {
       await new Promise<void>((resolve,reject) => {
@@ -255,7 +263,7 @@ async function verifyCurrent() {
   } catch { /* An actual transition reports persistent storage failures. */ }
 }
 sync?.addEventListener('message', () => void verifyCurrent());
-document.addEventListener('visibilitychange', () => {if(document.visibilityState==='visible')void verifyCurrent();});
+document.addEventListener('visibilitychange', () => {if(document.visibilityState==='visible'){void verifyCurrent();void prepareOffline();}});
 window.addEventListener('focus', () => {
   void verifyCurrent();
   void checkOffline();

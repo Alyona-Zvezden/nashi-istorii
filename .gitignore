@@ -5,3 +5,6 @@ playwright-report/
 .env
 .env.*
 *.log
+
+tmp/
+outputs/

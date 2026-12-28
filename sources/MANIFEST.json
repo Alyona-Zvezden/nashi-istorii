@@ -1,8 +1,15 @@
 {
-  "preparedDate": "2026-11-21",
+  "primarySource": "Сближение_вопросы.xlsx",
+  "baselineSource": "archive/Наши_истории_60_вопросов_редакция.xlsx",
+  "deckVersion": "base-72-v2",
   "files": [
     {
-      "file": "Наши_истории_60_вопросов_редакция.xlsx",
+      "file": "Сближение_вопросы.xlsx",
+      "sha256": "7366cb4feae2acc73583eb0ef7ceb52c9c2938beb9c64e320760b47173e4666b",
+      "bytes": 8878
+    },
+    {
+      "file": "archive/Наши_истории_60_вопросов_редакция.xlsx",
       "sha256": "f1708f4254bad1f429d0f03616d5559a77717161c0558e6a91528a8246a1e552",
       "bytes": 7693
     }

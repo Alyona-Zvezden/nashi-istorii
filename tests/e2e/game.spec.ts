@@ -52,16 +52,16 @@ test('рулетка ждёт подтверждения и позволяет �
   await page.locator('[data-action="pick:dreams"]').click();
   await page.getByRole('button',{name:'Продолжить',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Выбери игрушку'})).toBeVisible();
-  await expect(page.locator('.card-back')).toHaveCount(10);
+  await expect(page.locator('.card-back')).toHaveCount(12);
   expect((await saved(page)).snapshot.shownIds).toEqual([]);
 });
 test('вся тема исчерпывается, становится серой и исключается из рулетки',async({page})=>{
   await choose(page);
-  for(let i=1;i<=10;i++) {
+  for(let i=1;i<=12;i++) {
     await expect.poll(async()=> (await saved(page)).snapshot.shownIds.length).toBe(i);
     await page.getByRole('button',{name:'Пропустить',exact:true}).click();
-    if(i<10) {
-      await expect(page.locator('.card-back')).toHaveCount(10-i);
+    if(i<12) {
+      await expect(page.locator('.card-back')).toHaveCount(12-i);
       await page.locator('.card-back').last().click();
     }
   }
@@ -71,7 +71,7 @@ test('вся тема исчерпывается, становится серо�
   await expect(page.locator('[data-action="pick:childhood"]')).toHaveClass(/depleted/);
   await page.getByRole('button',{name:'Крутить',exact:true}).click();
   await expect(page.locator('.option.chosen')).not.toHaveAttribute('data-action','pick:childhood');
-  expect(new Set((await saved(page)).snapshot.shownIds).size).toBe(10);
+  expect(new Set((await saved(page)).snapshot.shownIds).size).toBe(12);
 });
 
 test('отмена новой игры и завершения сохраняет карточку',async({page})=>{
@@ -164,14 +164,14 @@ test('полная колода исчерпана: только новая иг
   await choose(page);
   await page.evaluate(name=>new Promise<void>(resolve=>{
     const r=indexedDB.open(name);r.onsuccess=()=>{const db=r.result,tx=db.transaction('session','readwrite'),store=tx.objectStore('session'),get=store.get('active');
-      get.onsuccess=()=>store.put({...get.result,phase:'exhausted',currentQuestionId:null,shownIds:Array.from({length:60},(_,i)=>'q'+String(i+1).padStart(3,'0'))},'active');
+      get.onsuccess=()=>store.put({...get.result,phase:'exhausted',currentQuestionId:null,shownIds:Array.from({length:72},(_,i)=>'q'+String(i+1).padStart(3,'0'))},'active');
       tx.oncomplete=()=>{db.close();resolve();};
     };
   }),DB);
   await page.reload();await page.getByRole('button',{name:'Играть',exact:true}).click();await page.getByRole('button',{name:'Продолжить',exact:true}).click();
   await expect(page.getByText('Все вопросы этой игры уже были показаны.',{exact:false})).toBeVisible();
   await expect(page.getByRole('button',{name:'Сменить тему'})).toHaveCount(0);
-  expect((await saved(page)).snapshot.shownIds).toHaveLength(60);
+  expect((await saved(page)).snapshot.shownIds).toHaveLength(72);
 });
 test('холодный запуск без сети, PWA и изоляция подпапки',async({page,context})=>{
   await expect(page.locator('.page[data-offline-ready="true"]')).toBeVisible();
@@ -260,17 +260,17 @@ test('рубашки одинаковые, раскладка восстанав
   await page.setViewportSize({width:390,height:740});
   await page.locator('[data-action="pick:childhood"]').click();
   await page.getByRole('button',{name:'Продолжить',exact:true}).click();
-  await expect(page.locator('.card-back')).toHaveCount(10);
+  await expect(page.locator('.card-back')).toHaveCount(12);
   expect(new Set(await page.locator('.card-back').allTextContents()).size).toBe(1);
   await expect(page.locator('.depth-options,.question-text')).toHaveCount(0);
   await page.screenshot({path:'test-results/screenshots/cards.png',fullPage:true});
   await page.locator('.card-back').nth(4).click();
   await page.getByRole('button',{name:'Пропустить',exact:true}).click();
-  await expect(page.locator('.card-back')).toHaveCount(9);
+  await expect(page.locator('.card-back')).toHaveCount(11);
   const before=await saved(page);
   await page.reload();await page.getByRole('button',{name:'Играть',exact:true}).click();
   await page.getByRole('button',{name:'Продолжить',exact:true}).click();
-  await expect(page.locator('.card-back')).toHaveCount(9);
+  await expect(page.locator('.card-back')).toHaveCount(11);
   expect(await saved(page)).toEqual(before);
 });
 
@@ -310,7 +310,7 @@ test('в каждой теме одинаковые игрушки, между �
   for(const id of ['childhood','self','relationships','dreams','meanings','unexpected']) {
     await page.locator('[data-action="pick:'+id+'"]').click();
     await page.getByRole('button',{name:'Продолжить',exact:true}).click();
-    await expect(page.locator('.ornament-choice')).toHaveCount(10);
+    await expect(page.locator('.ornament-choice')).toHaveCount(12);
     await expect(page.getByRole('heading',{name:'Выбери игрушку',exact:true})).toBeInViewport();
     await expect.poll(()=>page.locator('.toy-image').evaluateAll(imgs=>imgs.every(el=>(el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth>0))).toBe(true);
     const sources=await page.locator('.toy-image').evaluateAll(imgs=>imgs.map(el=>(el as HTMLImageElement).src));
@@ -320,10 +320,22 @@ test('в каждой теме одинаковые игрушки, между �
     await page.locator('.ornament-choice').nth(4).click();
     await expect(page.locator('.question-text')).toBeVisible();
     await page.getByRole('button',{name:'Пропустить',exact:true}).click();
-    await expect(page.locator('.ornament-choice')).toHaveCount(9);
+    await expect(page.locator('.ornament-choice')).toHaveCount(11);
     expect(new Set(await page.locator('.toy-image').evaluateAll(imgs=>imgs.map(el=>(el as HTMLImageElement).src)))).toEqual(new Set([sources[0]]));
     await page.getByRole('button',{name:'Назад к темам',exact:true}).click();
     await expect(page.getByRole('heading',{name:'О чём поговорим?'})).toBeVisible();
   }
   expect(themeImages.size).toBe(6);
+});
+
+test('новогодний вопрос без заданного уровня открывается и восстанавливается',async({page})=>{
+  await page.evaluate(()=>{Math.random=()=>.999;});
+  await choose(page,'childhood');
+  await expect(page.locator('.card-bottom')).toContainText('Вопрос 62');
+  await expect(page.locator('.question-text')).toHaveText('Была ли у тебя в детстве новогодняя традиция или ритуал, который ты до сих пор вспоминаешь с теплом?');
+  const before=await saved(page);expect(before.snapshot.depth).toBeNull();
+  await page.reload();await page.getByRole('button',{name:'Играть',exact:true}).click();
+  await page.getByRole('button',{name:'Продолжить',exact:true}).click();
+  await expect(page.locator('.card-bottom')).toContainText('Вопрос 62');
+  expect(await saved(page)).toEqual(before);
 });
