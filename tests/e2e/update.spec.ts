@@ -20,12 +20,12 @@ test('новый worker сохраняет выпуск активной игр�
     const url=new URL(req.url!,'http://127.0.0.1');
     if(!url.pathname.startsWith(base)){res.writeHead(404).end();return;}
     const relative=decodeURIComponent(url.pathname.slice(base.length))||'index.html';
-    if(incomplete && relative==='icons/icon-512.png'){res.writeHead(503).end();return;}
+    if(incomplete && relative==='icons/winter-icon-512.png'){res.writeHead(503).end();return;}
     const file=resolve(paths[active],relative);
     if(!file.startsWith(paths[active]+'/') && !file.startsWith(paths[active]+'\\')){res.writeHead(403).end();return;}
     try {
       const data=await readFile(file);
-      const type=({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png'} as Record<string,string>)[extname(file)]||'application/octet-stream';
+      const type=({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'} as Record<string,string>)[extname(file)]||'application/octet-stream';
       res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'}).end(data);
     }catch{res.writeHead(404).end();}
   });

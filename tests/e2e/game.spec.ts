@@ -223,6 +223,10 @@ test('цвета рулетки совпадают с выбранными пл�
   await expect(page.locator('[data-action="pick:meanings"]')).toContainText('Ценности и смыслы');
   const manifest=await page.evaluate(async()=> (await fetch('manifest.webmanifest')).json());
   expect(manifest.name).toBe('Сближение');expect(manifest.short_name).toBe('Сближение');
+  for(const icon of manifest.icons) {
+    const dimensions=await page.evaluate(async(src:string)=>{const img=new Image();img.src=new URL(src,document.baseURI).href;await img.decode();return img.naturalWidth+'x'+img.naturalHeight;},icon.src);
+    expect(dimensions).toBe(icon.sizes);
+  }
   await expect(page.getByRole('dialog')).not.toContainText(/обе|одна говорит|другая слушает/);
   await page.getByRole('button',{name:'Играть',exact:true}).click();
   await page.getByRole('button',{name:'Продолжить',exact:true}).click();
@@ -293,6 +297,7 @@ test('приветствие, инструкция с начала и фонар
   await page.getByRole('button',{name:'Завершить',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Спасибо за разговор'})).toBeVisible();
   await expect(page.locator('.end-lantern')).toBeVisible();
+  await expect.poll(()=>page.locator('.end-lantern').evaluate((i:HTMLImageElement)=>i.complete && i.naturalWidth>0)).toBe(true);
   await expect(page.locator('.rest-card')).toContainText('САМОЕ ВАЖНОЕ — БЫТЬ РЯДОМ');
   await expect(page.locator('.rest-card')).toContainText('У каждой встречи — свои истории.');
   await expect(page.locator('.rest-card')).toContainText('Возвращайся, когда захочется поговорить.');

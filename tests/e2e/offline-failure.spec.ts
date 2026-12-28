@@ -9,12 +9,12 @@ test('ошибка первой установки видима, повтор в
     const path=new URL(req.url!,'http://127.0.0.1').pathname;
     if(!path.startsWith(base)){res.writeHead(404).end();return;}
     const relative=decodeURIComponent(path.slice(base.length))||'index.html';
-    if(broken && relative==='icons/icon-512.png'){res.writeHead(503).end();return;}
+    if(broken && relative==='icons/winter-icon-512.png'){res.writeHead(503).end();return;}
     const file=resolve(root,relative);
     if(!file.startsWith(root+sep)){res.writeHead(403).end();return;}
     try {
       const data=await readFile(file);
-      const type=({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png'} as Record<string,string>)[extname(file)]||'application/octet-stream';
+      const type=({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'} as Record<string,string>)[extname(file)]||'application/octet-stream';
       res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store','Vary':'Accept-Encoding'}).end(data);
     }catch{res.writeHead(404).end();}
   });
