@@ -24,3 +24,31 @@ Use case: style-transfer. Edit the supplied lantern-with-heart illustration into
 
 ### Промпт ёлочного шара
 Use case: product-mockup. One isolated perfectly round ruby-red glass Christmas bauble with a small gold cap and hanging loop. Front view. Premium realistic tactile 3D product render, bright window reflections on upper-left, deep burgundy shaded lower-right, tiny sparse gold glitter embedded in glass, a little snow dust on cap. Exactly one ornament, no pine, no other objects. Strong clear simple silhouette readable at 40px, centered completely visible with 8% margin. Square composition. Actual transparent background. No text, letters, logo or watermark. Intended as a repeated small theme badge and card back illustration in a New Year mobile game; match glossy glass holiday reference aesthetic.
+
+## Стеклянные фигурки вместо карточек
+
+Встроенным ImageGen созданы шесть отдельных игрушек, каждая с прозрачным фоном, золотым креплением, бликами и эффектом объёмного выдувного стекла. При подготовке выполнены только техническое уменьшение до 384×384 и кодирование WebP с сохранением альфа-канала.
+
+| Тема | Игрушка | Файл |
+|---|---|---|
+| Детство и воспоминания | Паровозик | public/images/toy-train.webp |
+| Я и моя жизнь | Снеговик | public/images/toy-snowman.webp |
+| Отношения | Щенок | public/images/toy-puppy.webp |
+| Мечты и желания | Ёлка | public/images/toy-tree.webp |
+| Ценности и смыслы | Снежинка | public/images/toy-snowflake.webp |
+| Неожиданные вопросы | Котёнок | public/images/toy-kitten.webp |
+
+Названия игрушек и файлы закреплены за темами в src/ui/ornaments.ts. Закрытые вопросы отображаются отдельными фигурками без прямоугольной подложки, внутри одной темы фигурки одинаковы. Эти же иллюстрации стоят в плашках тем и секторах рулетки. Выбор открывает вопрос; показанный или пропущенный вопрос повторно не появляется в текущей игре.
+
+### Общий точный промпт коллекции
+
+Use case: product-mockup. Generate exactly one vintage collectible blown-glass Christmas tree ornament shaped as SUBJECT. Entire figurine must clearly be a hollow sculptural GLASS ornament, not a living animal, not plush, not clay or flat art. Thick rounded glass volume, rich enamel colour fused with transparent edges, strong curved studio-window reflections, subtle internal light refraction and glossy shaded depth, tiny hand-painted face where relevant. One small gold metal cap and thin hanging loop fixed to the top. Front-facing three-quarter view with a large clean recognizable silhouette at 70px. Premium tactile realistic 3D holiday product photograph, soft lighting from upper left, consistent collection design. Square canvas, object centered and fully inside frame with 12 percent safe padding, same approximate scale as the other collection pieces. Actual transparent background. No text, numbers, watermark, rectangular card, base, pedestal, snow mound, pine branches, packaging, extra items or cast backdrop. Only the single figurine and its gold cap. The ornament will be a tappable standalone game piece in a mobile family conversation game.
+
+SUBJECT для каждого отдельного вызова:
+
+- train: a charming vintage miniature steam locomotive, ruby red boiler, emerald green cab, small golden wheels
+- snowman: a friendly round snowman, frosted milky-white glass with a translucent icy core, tiny ruby-red hat and emerald green scarf
+- puppy: a cute sitting puppy with floppy ears, honey-amber translucent glass body, small ruby-red bow
+- tree: a classic evergreen Christmas tree silhouette, three rounded tiers of rich emerald translucent glass, subtle golden edges, a tiny ruby ornament
+- snowflake: one elegant symmetrical six-armed snowflake made of thick icy-blue transparent crystal glass with a fine gold outline
+- kitten: a cute sitting kitten with rounded ears and a curled tail, pearly ivory translucent glass body, small ruby-red bow and warm amber accents

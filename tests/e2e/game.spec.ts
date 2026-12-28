@@ -14,7 +14,7 @@ async function choose(page: Page, theme='childhood') {
   await page.locator('[data-action="pick:'+theme+'"]').click();
   await expect(page.locator('[data-action="pick:'+theme+'"]')).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Продолжить',exact:true}).click();
-  await page.getByRole('button',{name:'Случайная карточка',exact:true}).click();
+  await page.getByRole('button',{name:'Случайный вопрос',exact:true}).click();
   await expect(page.locator('.question-text')).toBeVisible();
 }
 test.beforeEach(async({page})=>{
@@ -27,7 +27,7 @@ test('ручной выбор, пропуск и точное восстанов
   await choose(page);
   const first=await saved(page);
   await page.getByRole('button',{name:'Пропустить',exact:true}).click();
-  await page.getByRole('button',{name:'Случайная карточка',exact:true}).click();
+  await page.getByRole('button',{name:'Случайный вопрос',exact:true}).click();
   await expect.poll(async()=> (await saved(page)).snapshot.shownIds.length).toBe(2);
   const second=await saved(page);
   expect(second.snapshot.currentQuestionId).not.toBe(first.snapshot.currentQuestionId);
@@ -51,7 +51,7 @@ test('рулетка ждёт подтверждения и позволяет �
   await expect(page.locator('.wheel')).toHaveAttribute('style',/rotate\(-30deg\)/);
   await page.locator('[data-action="pick:dreams"]').click();
   await page.getByRole('button',{name:'Продолжить',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Выбери карточку'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Выбери игрушку'})).toBeVisible();
   await expect(page.locator('.card-back')).toHaveCount(10);
   expect((await saved(page)).snapshot.shownIds).toEqual([]);
 });
@@ -112,13 +112,13 @@ test('abort транзакции не принимает новую карточ
       queueMicrotask(()=>this.transaction.abort());return request;
     };
   });
-  await page.getByRole('button',{name:'Выбрать карточку',exact:true}).click();
+  await page.getByRole('button',{name:'Выбрать игрушку',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('Не удалось сохранить');
   expect(await saved(page)).toEqual(before);
   await expect(page.locator('.question-text')).toHaveText(text!);
   await page.evaluate(()=>(window as any).restorePut());
   await page.getByRole('button',{name:'Повторить',exact:true}).click();
-  await page.getByRole('button',{name:'Случайная карточка',exact:true}).click();
+  await page.getByRole('button',{name:'Случайный вопрос',exact:true}).click();
   await expect.poll(async()=> (await saved(page)).snapshot.shownIds.length).toBe(2);
 });
 test('неизвестная привязка выпуска открывает безопасное восстановление',async({page})=>{
@@ -143,15 +143,15 @@ test('неизвестная привязка выпуска открывает 
 });
 test('двойной тап не расходует две карточки',async({page})=>{
   await choose(page);
-  await page.getByRole('button',{name:'Выбрать карточку',exact:true}).click();
-  await page.getByRole('button',{name:'Случайная карточка',exact:true}).dblclick();
+  await page.getByRole('button',{name:'Выбрать игрушку',exact:true}).click();
+  await page.getByRole('button',{name:'Случайный вопрос',exact:true}).dblclick();
   await expect.poll(async()=> (await saved(page)).snapshot.shownIds.length).toBe(2);
 });
 test('другая вкладка не перезаписывает новую revision',async({page,context})=>{
   await choose(page);
   const other=await context.newPage();await other.goto('./');await other.getByRole('button',{name:'Играть',exact:true}).click();
   await other.getByRole('button',{name:'Продолжить',exact:true}).click();
-  await other.getByRole('button',{name:'Выбрать карточку',exact:true}).click();
+  await other.getByRole('button',{name:'Выбрать игрушку',exact:true}).click();
   const latest=await saved(other);
   await page.bringToFront();
   await expect(page.getByRole('alert')).toContainText('другой вкладке');
@@ -213,7 +213,7 @@ test('цвета рулетки совпадают с выбранными пл�
     await expect.poll(()=>page.locator('.option.chosen').evaluate(el=>getComputedStyle(el).getPropertyValue('--accent'))).toBe(color);
   }
   await expect(page.locator('.wheel-center path')).toHaveCount(2);
-  await expect(page.locator('.wheel text').filter({hasText:'✦'})).toHaveCount(1);
+  await expect(page.locator('.wheel image')).toHaveCount(6);
   await page.getByRole('button',{name:'Как играть'}).click();
   await expect(page.getByRole('dialog')).toContainText('все желающие');
   await expect(page.getByRole('dialog')).toContainText('Наслаждайся! Искренний ответ и молчаливое слушание сближают.');
@@ -230,7 +230,7 @@ test('цвета рулетки совпадают с выбранными пл�
   await expect(page.getByRole('dialog')).not.toContainText(/обе|одна говорит|другая слушает/);
   await page.getByRole('button',{name:'Играть',exact:true}).click();
   await page.getByRole('button',{name:'Продолжить',exact:true}).click();
-  await page.getByRole('button',{name:'Случайная карточка',exact:true}).click();
+  await page.getByRole('button',{name:'Случайный вопрос',exact:true}).click();
   await expect(page.locator('.gentle-note')).toContainText('Каждый может ответить');
 });
 
@@ -244,12 +244,12 @@ test('основные экраны помещаются по высоте те�
     expect(await fits(),JSON.stringify(await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,blocks:[...document.querySelectorAll('.site-header,.screen-intro,.roulette-panel,.options,.selected-result,.continue,footer,.manual-panel>.text-button')].map(e=>({class:e.className,height:e.getBoundingClientRect().height}))})))).toBe(true);
     await page.locator('[data-action="pick:unexpected"]').click();
     await page.getByRole('button',{name:'Продолжить',exact:true}).click();
-    await expect(page.getByRole('heading',{name:'Выбери карточку'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Выбери игрушку'})).toBeVisible();
     expect(await fits(),JSON.stringify(await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,blocks:[...document.querySelectorAll('.site-header,.screen-intro,.roulette-panel,.options,.selected-result,.continue,footer,.manual-panel>.text-button')].map(e=>({class:e.className,height:e.getBoundingClientRect().height}))})))).toBe(true);
     await page.locator('.card-back').first().click();
     await expect(page.locator('.question-text')).toBeVisible();
     expect(await fits(),JSON.stringify(await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,blocks:[...document.querySelectorAll('.site-header,.screen-intro,.roulette-panel,.options,.selected-result,.continue,footer,.manual-panel>.text-button')].map(e=>({class:e.className,height:e.getBoundingClientRect().height}))})))).toBe(true);
-    await expect(page.getByRole('button',{name:'Выбрать карточку',exact:true})).toBeInViewport();
+    await expect(page.getByRole('button',{name:'Выбрать игрушку',exact:true})).toBeInViewport();
     expect(await page.locator('.question-card').evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThan(size.height*.5);
     await page.getByRole('button',{name:'Сменить тему'}).click();
     await expect(page.getByRole('heading',{name:'О чём поговорим?'})).toBeVisible();
@@ -302,4 +302,28 @@ test('приветствие, инструкция с начала и фонар
   await expect(page.locator('.rest-card')).toContainText('У каждой встречи — свои истории.');
   await expect(page.locator('.rest-card')).toContainText('Возвращайся, когда захочется поговорить.');
   await page.screenshot({path:'test-results/screenshots/ended.png',fullPage:true});
+});
+
+test('в каждой теме одинаковые игрушки, между темами разные; пропуск расходует одну',async({page})=>{
+  await page.setViewportSize({width:390,height:740});
+  const themeImages=new Set<string>();
+  for(const id of ['childhood','self','relationships','dreams','meanings','unexpected']) {
+    await page.locator('[data-action="pick:'+id+'"]').click();
+    await page.getByRole('button',{name:'Продолжить',exact:true}).click();
+    await expect(page.locator('.ornament-choice')).toHaveCount(10);
+    await expect(page.getByRole('heading',{name:'Выбери игрушку',exact:true})).toBeInViewport();
+    await expect.poll(()=>page.locator('.toy-image').evaluateAll(imgs=>imgs.every(el=>(el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth>0))).toBe(true);
+    const sources=await page.locator('.toy-image').evaluateAll(imgs=>imgs.map(el=>(el as HTMLImageElement).src));
+    expect(new Set(sources).size).toBe(1);
+    themeImages.add(sources[0]);
+    await page.screenshot({path:'test-results/screenshots/toys-'+id+'.png',fullPage:true});
+    await page.locator('.ornament-choice').nth(4).click();
+    await expect(page.locator('.question-text')).toBeVisible();
+    await page.getByRole('button',{name:'Пропустить',exact:true}).click();
+    await expect(page.locator('.ornament-choice')).toHaveCount(9);
+    expect(new Set(await page.locator('.toy-image').evaluateAll(imgs=>imgs.map(el=>(el as HTMLImageElement).src)))).toEqual(new Set([sources[0]]));
+    await page.getByRole('button',{name:'Назад к темам',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'О чём поговорим?'})).toBeVisible();
+  }
+  expect(themeImages.size).toBe(6);
 });
