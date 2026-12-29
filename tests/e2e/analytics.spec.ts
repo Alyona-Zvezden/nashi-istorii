@@ -45,7 +45,7 @@ test('обычный браузер: открытие и Играть, без п
     expect(init).toMatchObject({ defer: true, webvisor: false, clickmap: false, trackLinks: false, url: home, referrer: '' });
     expect(actual.find((call: any[]) => call[1] === 'hit')[2]).toBe(home);
     expect(JSON.stringify(actual)).not.toMatch(/never-send|private=|shownIds|sessionId|childhood/);
-  } finally { await context.close(); }
+  } finally { await context.unrouteAll({ behavior: 'wait' }); await context.close(); }
 });
 
 for (const mode of ['standalone', 'ios']) {
@@ -66,7 +66,7 @@ for (const mode of ['standalone', 'ios']) {
       await expect.poll(() => goals(page)).toEqual(['game_open', 'shortcut_launch']);
       await page.getByRole('button', { name: 'Играть', exact: true }).click();
       await expect.poll(() => goals(page)).toEqual(['game_open', 'shortcut_launch', 'play_click']);
-    } finally { await context.close(); }
+    } finally { await context.unrouteAll({ behavior: 'wait' }); await context.close(); }
   });
 }
 
@@ -84,7 +84,7 @@ test('заблокированная аналитика не мешает отк
     await page.getByRole('button', { name: 'Случайный вопрос', exact: true }).click();
     await expect(page.locator('.question-text')).toBeVisible();
     expect(errors).toEqual([]);
-  } finally { await context.close(); }
+  } finally { await context.unrouteAll({ behavior: 'wait' }); await context.close(); }
 });
 
 test('проверочная ссылка показывает сбой библиотеки, обычная игра не показывает диагностику', async ({ browser }) => {
@@ -100,5 +100,5 @@ test('проверочная ссылка показывает сбой библ
     await expect(page.getByRole('heading', { name: 'О чём поговорим?' })).toBeVisible();
     await page.goto(home);
     await expect(page.getByRole('complementary', { name: 'Проверка статистики' })).toHaveCount(0);
-  } finally { await context.close(); }
+  } finally { await context.unrouteAll({ behavior: 'wait' }); await context.close(); }
 });
