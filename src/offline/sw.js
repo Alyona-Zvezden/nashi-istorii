@@ -64,7 +64,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(base)) return;
   event.respondWith((async () => {
-    if (event.request.mode === 'navigate') {
+    if (event.request.mode === 'navigate' && (url.pathname === base || url.pathname === base + 'index.html')) {
       const recovery = async () => (await (await caches.open(ownCache)).match(base + 'index.html'))
         || new Response('Не удалось открыть сохранённый выпуск. Подключись к интернету и попробуй снова. Данные не удалены.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       try {

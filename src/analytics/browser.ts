@@ -1,63 +1,68 @@
 import config from './config.json';
-import { createTracker } from './tracker';
+import { createTracker, type AnalyticsEvent } from './tracker';
 import { createDiagnostics } from './diagnostics';
-import type { AnalyticsEvent } from './tracker';
 
-type Metrika = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number };
-const analyticsWindow = window as Window & { ym?: Metrika };
 const counterId = Number(config.counterId);
 const enabled = Number.isSafeInteger(counterId) && counterId > 0
-  && location.hostname === 'alyona-zvezden.github.io'
-  && location.pathname === '/nashi-istorii/';
+  && location.hostname === 'alyona-zvezden.github.io' && location.pathname === '/nashi-istorii/';
 const diagnostics = createDiagnostics(enabled);
+let frame: HTMLIFrameElement | undefined;
 
+// Vendor code runs in an opaque sandbox, never in the game's window/origin.
 function initialize(): Promise<void> {
-  diagnostics?.service('загружаем библиотеку Метрики…');
+  diagnostics?.service('загружаем изолированный счётчик…');
   return new Promise((resolve, reject) => {
-    const queued: Metrika = (...args) => { (queued.a ??= []).push(args); };
-    queued.l = Date.now();
-    analyticsWindow.ym = queued;
-    // Disable automatic view: explicitly send one sanitized application URL.
-    queued(counterId, 'init', {
-      defer: true, webvisor: false, clickmap: false, trackLinks: false,
-      accurateTrackBounce: false, trackHash: false, sendTitle: false,
-      url: location.origin + '/nashi-istorii/', referrer: '',
-    });
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counterId;
-    const timer = setTimeout(() => failed(), 10000);
+    frame?.remove();
+    const isolated = document.createElement('iframe');
+    frame = isolated;
+    isolated.hidden = true;
+    isolated.title = 'Счётчик статистики';
+    isolated.sandbox.add('allow-scripts');
+    isolated.referrerPolicy = 'no-referrer';
+    isolated.allow = "camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'";
     const failed = () => {
-      diagnostics?.service('не удалось загрузить Метрику: адрес недоступен, заблокирован или не ответил за 10 секунд');
       clearTimeout(timer);
-      script.remove();
-      if (analyticsWindow.ym === queued) delete analyticsWindow.ym;
+      window.removeEventListener('message', receive);
+      isolated.remove();
+      diagnostics?.service('не удалось загрузить Метрику: адрес недоступен, заблокирован или не ответил за 10 секунд');
       reject(new Error('Analytics unavailable'));
     };
-    script.onerror = failed;
-    script.onload = () => {
-      clearTimeout(timer);
-      diagnostics?.service('библиотека Метрики загружена');
-      analyticsWindow.ym?.(counterId, 'hit', location.origin + '/nashi-istorii/', {
-        title: 'Сближение', referer: '',
-      });
-      resolve();
+    const receive = (event: MessageEvent) => {
+      if (event.source !== isolated.contentWindow || event.origin !== 'null') return;
+      if (event.data?.type === 'nashi:analytics-ready') {
+        clearTimeout(timer);
+        window.removeEventListener('message', receive);
+        diagnostics?.service('изолированная библиотека Метрики загружена');
+        resolve();
+      } else if (event.data?.type === 'nashi:analytics-error') failed();
     };
-    document.head.append(script);
+    const timer = setTimeout(failed, 10000);
+    window.addEventListener('message', receive);
+    isolated.onload = () => isolated.contentWindow?.postMessage({
+      type: 'nashi:analytics-init', counterId,
+      pageUrl: 'https://alyona-zvezden.github.io/nashi-istorii/',
+    }, '*'); // Opaque sandbox has no targetable origin; source is checked on receipt.
+    isolated.onerror = failed;
+    isolated.src = import.meta.env.BASE_URL + 'analytics-frame.html';
+    document.body.append(isolated);
   });
 }
+
+window.addEventListener('message', event => {
+  if (!diagnostics || !frame || event.source !== frame.contentWindow || event.origin !== 'null') return;
+  const data = event.data;
+  if (data?.type === 'nashi:analytics-callback'
+    && ['game_open', 'play_click', 'shortcut_launch'].includes(data.goal)) {
+    diagnostics.event(data.goal, 'обратный вызов Метрики получен');
+  }
+});
 
 const tracker = enabled ? createTracker({
   online: () => navigator.onLine,
   initialize,
-  send: event => {
-    if (!diagnostics) { analyticsWindow.ym?.(counterId, 'reachGoal', event); return; }
-    diagnostics.event(event, 'передано библиотеке, ожидаем ответ…');
-    const timer = setTimeout(() => diagnostics.event(event, 'нет подтверждения от счётчика за 15 секунд'), 15000);
-    analyticsWindow.ym?.(counterId, 'reachGoal', event, {}, () => {
-      clearTimeout(timer);
-      diagnostics.event(event, 'обратный вызов Метрики получен');
-    });
+  send: goal => {
+    diagnostics?.event(goal, 'передано изолированному счётчику');
+    frame?.contentWindow?.postMessage({ type: 'nashi:analytics-goal', goal }, '*');
   },
 }) : undefined;
 
@@ -66,12 +71,10 @@ function track(event: AnalyticsEvent) {
   tracker?.track(event);
 }
 export function trackPlay() { track('play_click'); }
-
 if (tracker) {
   if (!navigator.onLine) diagnostics?.service('нет интернета');
   track('game_open');
-  const iosStandalone = (navigator as Navigator & { standalone?: boolean }).standalone;
-  if (matchMedia('(display-mode: standalone)').matches || iosStandalone === true) {
+  if (matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true) {
     track('shortcut_launch');
   }
   window.addEventListener('online', () => void tracker.flush());

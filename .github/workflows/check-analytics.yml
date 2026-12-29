@@ -1,10 +1,12 @@
 name: Проверка реальной доставки статистики
 on:
   push:
-    branches: [main]
+    branches: [main, security-hardening]
     paths:
       - scripts/check-live-analytics.mjs
       - .github/workflows/check-analytics.yml
+      - public/analytics-frame.html
+      - public/analytics-frame.js
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,10 +16,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - run: npm run build
       - run: npx --no-install playwright install --with-deps chromium
       - run: node scripts/check-live-analytics.mjs
+        env:
+          ANALYTICS_CANDIDATE_DIR: dist

@@ -20,7 +20,8 @@ async function fixture(context: BrowserContext, blocked = false) {
   });
 }
 async function calls(page: Page) {
-  return page.evaluate(() => (window as any).__metrikaCalls || []);
+  const frame = page.frames().find(frame => frame.url().includes('/analytics-frame.html'));
+  return frame ? frame.evaluate(() => (window as any).__metrikaCalls || []) : [];
 }
 async function goals(page: Page) {
   return (await calls(page)).filter((call: any[]) => call[1] === 'reachGoal').map((call: any[]) => call[2]);
@@ -100,5 +101,35 @@ test('проверочная ссылка показывает сбой библ
     await expect(page.getByRole('heading', { name: 'О чём поговорим?' })).toBeVisible();
     await page.goto(home);
     await expect(page.getByRole('complementary', { name: 'Проверка статистики' })).toHaveCount(0);
+  } finally { await context.unrouteAll({ behavior: 'wait' }); await context.close(); }
+});
+
+test('сторонний скрипт изолирован от DOM игры и постоянных хранилищ', async ({ browser }) => {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  try {
+    await fixture(context);
+    await context.route('https://mc.yandex.ru/**', route => route.fulfill({ contentType: 'text/javascript', body: `
+      window.__isolation = {};
+      for (const [key, read] of Object.entries({
+        parentDom: () => parent.document.title,
+        parentDatabase: () => parent.indexedDB,
+        localStorage: () => localStorage.length,
+        database: () => indexedDB.open('should-not-open'),
+        cache: () => caches,
+      })) { try { read(); window.__isolation[key] = false; } catch { window.__isolation[key] = true; } }
+      parent.postMessage({ type: 'navigate', url: 'https://untrusted.invalid/' }, '*');
+    ` }));
+    const page = await context.newPage();
+    await page.goto(home);
+    const iframe = page.locator('iframe[title="Счётчик статистики"]');
+    await expect(iframe).toHaveAttribute('sandbox', 'allow-scripts');
+    await expect.poll(async () => {
+      const frame = page.frames().find(frame => frame.url().includes('/analytics-frame.html'));
+      return frame?.evaluate(() => (window as any).__isolation);
+    }).toEqual({ parentDom: true, parentDatabase: true, localStorage: true, database: true, cache: true });
+    expect(await page.evaluate(() => (window as any).ym)).toBeUndefined();
+    expect(page.url()).toBe(home);
+    await page.getByRole('button', { name: 'Играть', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'О чём поговорим?' })).toBeVisible();
   } finally { await context.unrouteAll({ behavior: 'wait' }); await context.close(); }
 });
