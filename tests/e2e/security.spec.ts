@@ -44,3 +44,13 @@ test('политика запрещает объекты, подмену баз�
   expect(await page.evaluate(() => document.baseURI)).toContain('/nashi-istorii/');
   expect(await page.evaluate(() => document.baseURI)).not.toContain('untrusted.invalid');
 });
+
+test('PWA автономно отдаёт служебную страницу изоляции отдельно от игры', async ({ page, context }) => {
+  await page.goto('./');
+  await expect(page.locator('.page[data-offline-ready="true"]')).toBeVisible();
+  await context.setOffline(true);
+  await page.goto('./analytics-frame.html');
+  await expect(page).toHaveTitle('Статистика Сближения');
+  expect(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')).toContain("frame-src 'none'");
+  expect(await page.evaluate(() => (window as any).ym)).toBeUndefined();
+});
