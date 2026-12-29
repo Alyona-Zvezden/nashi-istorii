@@ -86,3 +86,19 @@ test('заблокированная аналитика не мешает отк
     expect(errors).toEqual([]);
   } finally { await context.close(); }
 });
+
+test('проверочная ссылка показывает сбой библиотеки, обычная игра не показывает диагностику', async ({ browser }) => {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  try {
+    await fixture(context, true);
+    const page = await context.newPage();
+    await page.goto(home + '?stats-check=1');
+    await expect(page.getByRole('complementary', { name: 'Проверка статистики' })).toBeVisible();
+    await expect(page.locator('[data-analytics-service]')).toContainText('не удалось загрузить Метрику');
+    await page.getByRole('button', { name: 'Играть', exact: true }).click();
+    await expect(page.locator('[data-analytics-event="play_click"]')).toContainText('ожидает отправки');
+    await expect(page.getByRole('heading', { name: 'О чём поговорим?' })).toBeVisible();
+    await page.goto(home);
+    await expect(page.getByRole('complementary', { name: 'Проверка статистики' })).toHaveCount(0);
+  } finally { await context.close(); }
+});
