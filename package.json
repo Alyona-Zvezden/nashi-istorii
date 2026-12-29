@@ -18,7 +18,7 @@
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "fflate": "0.8.3",
     "typescript": "7.0.2",
     "vite": "8.3.8",
