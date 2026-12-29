@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.12",
     "fast-xml-parser": "5.12.1",
     "fflate": "0.8.3",
     "typescript": "7.0.2",
