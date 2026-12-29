@@ -1,4 +1,5 @@
 import './ui/style.css';
+import { trackPlay } from './analytics/browser';
 import { ORNAMENTS } from './ui/ornaments';
 import { THEMES, QUESTIONS, available, themeAvailable, createSession, transition, validateSession, migrateSession, randomIndex, type Session, type Action, type ThemeId } from './domain/game';
 import { readRaw, commitRaw, fingerprint } from './storage/database';
@@ -124,7 +125,7 @@ async function handle(action: string) {
     return;
   }
   if (busy || spinning || error) return;
-  if (action === 'enter') { welcome=false; render(); focusHeading(); return; }
+  if (action === 'enter') { trackPlay(); welcome=false; render(); focusHeading(); return; }
   if (action === 'resume') { resume = false; render(); focusHeading(); return; }
   if (action === 'new') {
     showDialog('Начать новую игру?', '<p>Текущая игра будет завершена. Все вопросы снова станут доступны.</p>', 'Начать новую', () => {
