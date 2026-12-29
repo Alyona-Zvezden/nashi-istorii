@@ -131,3 +131,8 @@ dialog{background:#F6FBFF;border-color:#B8D6E6;box-shadow:0 25px 80px #173E5A33}
 .option .option-symbol,.option.chosen .option-symbol{background:none;padding:0;filter:none;text-shadow:none}.option-symbol img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #16445D33)}.wheel image{filter:drop-shadow(0 1px 1px #16354266)}.card-spread{gap:14px}.card-selection{max-width:680px}
 @media(max-width:760px){.card-spread{gap:12px;margin:18px 0}.card-back.ornament-choice{min-height:56px}.card-selection .random-card{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.ornament-choice:hover:not(:disabled) .toy-image{transform:none}}
+
+/* The transparent illustration includes the title; keep one accessible heading. */
+.welcome-screen h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.brand-mark{width:64px;height:44px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.welcome-logo{filter:none}
